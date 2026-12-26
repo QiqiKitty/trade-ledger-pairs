@@ -1,8 +1,26 @@
 # 交割单 · 自录入买卖配对工具
 
+**在线体验（GitHub Pages）**：<https://qiqikitty.github.io/trade-ledger-pairs/>（推送仓库并在 Settings → Pages 开启后生效，见下文）
+
 一个**纯前端、单文件**的 A 股交割单记录与买卖配对分析工具。手工录入或从 Excel 粘贴成交流水，在画布上按「一笔买入 → 一笔卖出」连线配对，并联动查看持仓总览、资金曲线、日历与当日交易笔记。
 
-无需安装、无需构建、无需后端，直接用浏览器打开 `交割单配对工具.html` 即可使用。
+无需安装、无需构建、无需后端，直接用浏览器打开 `交割单配对工具.html` 即可使用，也可通过上面的 GitHub Pages 网址在线使用（在线版数据同样只存在你自己的浏览器里）。
+
+## 界面预览
+
+以下截图使用演示数据生成，仅展示界面与功能布局：
+
+### 配对视图：买卖连线、成本线与快速录入
+
+![配对视图](screenshots/01-pair-view.png)
+
+### 总览：盈亏卡、持仓明细、板块占比与资金曲线
+
+![总览](screenshots/02-overview.png)
+
+### 日历：每日盈亏与当日笔记
+
+![日历](screenshots/03-calendar.png)
 
 ## 主要功能
 
@@ -37,9 +55,14 @@
 
 | 文件 | 说明 |
 | --- | --- |
+| `index.html` | GitHub Pages 首页入口，内容与 `交割单配对工具.html` 完全一致，在线访问时直接加载 |
 | `交割单配对工具.html` | 主程序，包含全部 HTML / CSS / JavaScript，可直接双击在浏览器打开 |
 | `_t.js` | Node.js headless 回归测试脚本：用轻量 DOM stub 加载主 HTML 内的 script 块，校验成本口径、总览/CSV/持久化、日历笔记、使用提示等 122 项行为与 14 项源码结构检查 |
 | `_entry.html` | 早期拆分的右侧录入面板 HTML 片段，供开发参考；主程序已内置对应功能，运行时不需要此文件 |
+| `.nojekyll` | 空文件，用于关闭 GitHub Pages 的 Jekyll 构建，确保静态文件按原样部署 |
+| `screenshots/` | README 中展示的三张界面截图（演示数据） |
+
+> 维护提示：`index.html` 与 `交割单配对工具.html` 内容相同。若修改程序，请同步更新两份文件，以保证本地版与在线版一致。
 
 ## 使用方法
 
@@ -57,6 +80,17 @@ node _t.js
 ```
 
 正常情况下输出 `✅ pass=122 fail=0` 与 `✅ 结构检查 pass=14 fail=0`。
+
+## GitHub Pages 在线部署
+
+本仓库已按 GitHub Pages 静态站点准备好 `index.html` 与 `.nojekyll`，无需构建或 Actions：
+
+1. 将本仓库提交并推送到 `main` 分支（远程地址：`https://github.com/QiqiKitty/trade-ledger-pairs.git`）。
+2. 在 GitHub 仓库页面打开 **Settings → Pages**。
+3. **Build and deployment** 选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)`，点击 **Save**。
+4. 等待约 1 分钟部署完成后，访问 <https://qiqikitty.github.io/trade-ledger-pairs/>。
+
+本地与在线版各自使用独立浏览器的 `localStorage`，数据不自动同步；如需迁移，在本地点「备份JSON」，到在线版点「导入」选择该备份文件即可。
 
 ## 数据存储与注意事项
 
